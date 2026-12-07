@@ -1,4 +1,4 @@
-module github.com/tree-sitter/tree-sitter-go
+module github.com/stefanvanburen/tree-sitter-go
 
 go 1.22
 

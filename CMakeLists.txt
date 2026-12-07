@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.13)
 project(tree-sitter-go
         VERSION "0.25.0"
         DESCRIPTION "Go grammar for tree-sitter"
-        HOMEPAGE_URL "https://github.com/tree-sitter/tree-sitter-go"
+        HOMEPAGE_URL "https://github.com/stefanvanburen/tree-sitter-go"
         LANGUAGES C)
 
 option(BUILD_SHARED_LIBS "Build using shared libraries" ON)

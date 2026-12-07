@@ -27,7 +27,7 @@
       }
     ],
     "links": {
-      "repository": "https://github.com/tree-sitter/tree-sitter-go"
+      "repository": "https://github.com/stefanvanburen/tree-sitter-go"
     }
   },
   "bindings": {
