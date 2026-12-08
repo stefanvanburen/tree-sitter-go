@@ -1,11 +1,11 @@
 ; Function calls
-
 (call_expression
   function: (identifier) @function)
 
 (call_expression
   function: (identifier) @function.builtin
-  (#match? @function.builtin "^(append|cap|clear|close|complex|copy|delete|imag|len|make|max|min|new|panic|print|println|real|recover)$"))
+  (#match? @function.builtin
+    "^(append|cap|clear|close|complex|copy|delete|imag|len|make|max|min|new|panic|print|println|real|recover)$"))
 
 (call_expression
   function: (selector_expression
@@ -13,7 +13,6 @@
 
 ; `f[T](x)` is a call to a generic function, unless `f` holds functions and
 ; `T` is an index; the two are indistinguishable without type information.
-
 (call_expression
   function: (index_expression
     operand: (identifier) @function))
@@ -24,7 +23,6 @@
       field: (field_identifier) @function.method)))
 
 ; Function definitions
-
 (function_declaration
   name: (identifier) @function)
 
@@ -32,13 +30,13 @@
   name: (field_identifier) @function.method)
 
 ; Identifiers
-
 (type_identifier) @type
+
 (field_identifier) @property
+
 (identifier) @variable
 
 ; Operators
-
 [
   "--"
   "-"
@@ -79,7 +77,6 @@
 ] @operator
 
 ; Keywords
-
 [
   "break"
   "case"
@@ -109,7 +106,6 @@
 ] @keyword
 
 ; Literals
-
 [
   (interpreted_string_literal)
   (raw_string_literal)
