@@ -52,7 +52,7 @@ jobs:
       - name: Parse examples
         id: examples
         continue-on-error: true
-        uses: tree-sitter/parse-action@f44ffa94f802024f27e821a72e6f2f3efc5dd521 # v4
+        uses: tree-sitter/parse-action@47beaa8ba0b5c8b44ef0879b2f647ca7f0a1257d # v5
         with:
           files: examples/**/*.go
           invalid-files: |
