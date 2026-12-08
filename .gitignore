@@ -3,7 +3,6 @@ target/
 
 # Node artifacts
 build/
-prebuilds/
 node_modules/
 
 # Swift artifacts
