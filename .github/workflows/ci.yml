@@ -31,15 +31,15 @@ jobs:
         os: [ubuntu-latest, windows-latest, macos-15]
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
       - name: Set up tree-sitter
-        uses: tree-sitter/setup-action/cli@v2
+        uses: tree-sitter/setup-action/cli@faab9a23fa6195da0f1cf868219cc1e89f238d3d # v2
       - name: Set up examples
         run: |-
           git clone https://github.com/golang/go examples/go --single-branch --depth=1 --filter=blob:none
           git clone https://github.com/moby/moby examples/moby --single-branch --depth=1 --filter=blob:none
       - name: Run tests
-        uses: tree-sitter/parser-test-action@v3
+        uses: tree-sitter/parser-test-action@92e35c06b51ea26c80ffbd3cc8d9286d9110df17 # v3
         with:
           test-rust: true
           test-node: true
@@ -50,7 +50,7 @@ jobs:
       - name: Parse examples
         id: examples
         continue-on-error: true
-        uses: tree-sitter/parse-action@v4
+        uses: tree-sitter/parse-action@f44ffa94f802024f27e821a72e6f2f3efc5dd521 # v4
         with:
           files: examples/**/*.go
           invalid-files: |
@@ -81,7 +81,7 @@ jobs:
             examples/go/test/syntax/vareq1.go
             examples/go/test/typeparam/issue*.go
             examples/moby/daemon/logger/journald/read_test.go
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: steps.examples.outputs.failures != ''
         with:
           name: failures-${{matrix.os}}
