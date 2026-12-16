@@ -14,4 +14,3 @@ jobs:
     uses: tree-sitter/workflows/.github/workflows/release.yml@dca539e07998ac429e185349d3dd194d2c7418d3 # main
     with:
       generate: true
-      attestations: true
