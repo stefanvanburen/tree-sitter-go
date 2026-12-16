@@ -1,6 +1,6 @@
 {
   "name": "tree-sitter-go",
-  "version": "0.25.0",
+  "version": "0.25.1",
   "description": "Go grammar for tree-sitter",
   "repository": "https://github.com/stefanvanburen/tree-sitter-go",
   "license": "MIT",
