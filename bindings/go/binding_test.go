@@ -8,8 +8,15 @@ import (
 )
 
 func TestCanLoadGrammar(t *testing.T) {
-	language := tree_sitter.NewLanguage(tree_sitter_go.Language())
-	if language == nil {
-		t.Errorf("Error loading Go grammar")
+	parser := tree_sitter.NewParser()
+	defer parser.Close()
+	if err := parser.SetLanguage(tree_sitter.NewLanguage(tree_sitter_go.Language())); err != nil {
+		t.Fatalf("Error loading Go grammar: %v", err)
+	}
+
+	tree := parser.Parse([]byte("package main\n"), nil)
+	defer tree.Close()
+	if root := tree.RootNode(); root.HasError() {
+		t.Errorf("Error parsing Go source: %s", root.ToSexp())
 	}
 }
