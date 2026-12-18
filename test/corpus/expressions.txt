@@ -1018,6 +1018,8 @@ func f() (T, error) {
 	}
 	for p = {}; ok; p = {1} {
 	}
+	switch p = {X: 1}; p.X {
+	}
 	{
 		a, b = 1, 2
 	}
@@ -1128,6 +1130,20 @@ func f() (T, error) {
                   (literal_element
                     (int_literal))))))
           (block))
+        (expression_switch_statement
+          (assignment_statement
+            (expression_list
+              (identifier))
+            (expression_list
+              (literal_value
+                (keyed_element
+                  (literal_element
+                    (identifier))
+                  (literal_element
+                    (int_literal))))))
+          (selector_expression
+            (identifier)
+            (field_identifier)))
         (block
           (statement_list
             (assignment_statement
