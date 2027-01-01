@@ -541,6 +541,91 @@ func f3(...bool) {}
     (block)))
 
 ================================================================================
+Function declarations with ten or more names sharing a type
+================================================================================
+
+package main
+
+func f1(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11 int, s string) {}
+func f2() (r0, r1, r2, r3, r4, r5, r6, r7, r8, r9 int, err error) { return }
+func f3(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10) {}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (package_clause
+    (package_identifier))
+  (function_declaration
+    (identifier)
+    (parameter_list
+      (parameter_declaration
+        (identifier)
+        (identifier)
+        (identifier)
+        (identifier)
+        (identifier)
+        (identifier)
+        (identifier)
+        (identifier)
+        (identifier)
+        (identifier)
+        (identifier)
+        (identifier)
+        (type_identifier))
+      (parameter_declaration
+        (identifier)
+        (type_identifier)))
+    (block))
+  (function_declaration
+    (identifier)
+    (parameter_list)
+    (parameter_list
+      (parameter_declaration
+        (identifier)
+        (identifier)
+        (identifier)
+        (identifier)
+        (identifier)
+        (identifier)
+        (identifier)
+        (identifier)
+        (identifier)
+        (identifier)
+        (type_identifier))
+      (parameter_declaration
+        (identifier)
+        (type_identifier)))
+    (block
+      (statement_list
+        (return_statement))))
+  (function_declaration
+    (identifier)
+    (parameter_list
+      (parameter_declaration
+        (type_identifier))
+      (parameter_declaration
+        (type_identifier))
+      (parameter_declaration
+        (type_identifier))
+      (parameter_declaration
+        (type_identifier))
+      (parameter_declaration
+        (type_identifier))
+      (parameter_declaration
+        (type_identifier))
+      (parameter_declaration
+        (type_identifier))
+      (parameter_declaration
+        (type_identifier))
+      (parameter_declaration
+        (type_identifier))
+      (parameter_declaration
+        (type_identifier))
+      (parameter_declaration
+        (type_identifier)))
+    (block)))
+
+================================================================================
 Method declarations
 ================================================================================
 

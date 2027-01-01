@@ -66,6 +66,7 @@ jobs:
             examples/go/test/const2.go
             examples/go/test/ddd1.go
             examples/go/test/fixedbugs/**/*.go
+            examples/go/test/func3.go
             examples/go/test/import5.go
             examples/go/test/makenew.go
             examples/go/test/method4.dir/prog.go

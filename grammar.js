@@ -253,22 +253,40 @@ module.exports = grammar({
       field('type', alias($.type_elem, $.type_constraint)),
     ),
 
+    // Within a list, the names are all present or all absent:
+    // https://go.dev/ref/spec#Function_types
+    // A list is read as one or the other, so that is decided once. Deciding
+    // it for each parameter kept one parse alive per name, and a group of
+    // ten or more names lost its first ones to the limit on parallel parses.
     parameter_list: $ => seq(
       '(',
       optional(seq(
-        commaSep(choice($.parameter_declaration, $.variadic_parameter_declaration)),
+        choice(
+          commaSep1(choice($.parameter_declaration, $.variadic_parameter_declaration)),
+          commaSep1(choice(
+            alias($._unnamed_parameter_declaration, $.parameter_declaration),
+            alias($._unnamed_variadic_parameter_declaration, $.variadic_parameter_declaration),
+          )),
+        ),
         optional(','),
       )),
       ')',
     ),
 
     parameter_declaration: $ => seq(
-      commaSep(field('name', $.identifier)),
+      commaSep1(field('name', $.identifier)),
       field('type', $._type),
     ),
 
+    _unnamed_parameter_declaration: $ => field('type', $._type),
+
     variadic_parameter_declaration: $ => seq(
-      field('name', optional($.identifier)),
+      field('name', $.identifier),
+      '...',
+      field('type', $._type),
+    ),
+
+    _unnamed_variadic_parameter_declaration: $ => seq(
       '...',
       field('type', $._type),
     ),
